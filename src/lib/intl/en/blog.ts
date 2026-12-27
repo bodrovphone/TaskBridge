@@ -25,5 +25,9 @@ export const blog = {
   'blog.cta.title': 'Ready to get started?',
   'blog.cta.subtitle': 'Browse available tasks or post your own',
   'blog.cta.browseTasks': 'Browse tasks',
-  'blog.cta.postTask': 'Post a task',
+  'blog.cta.postTask': 'Post a task for free',
+  'blog.cta.customerTitle': 'Need a reliable specialist without calling 10 numbers?',
+  'blog.cta.customerSubtitle': 'Post your task for free in 60 seconds and compare offers from verified local professionals.',
+  'blog.cta.browseProfessionals': 'Browse specialists',
+  'blog.cta.createProProfile': 'Create specialist profile',
 }

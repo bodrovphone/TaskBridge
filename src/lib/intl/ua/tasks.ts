@@ -307,6 +307,9 @@ export const tasks = {
   'createTask.reopeningBanner.description': 'Перегляньте та відредагуйте деталі перед публікацією. Це створить нове завдання.',
   'createTask.reopenSuccess': 'Завдання успішно відкрито повторно!',
   'createTask.reopenSuccessMessage': 'Ваше завдання повторно опубліковано і відкрите для нових заявок.',
+  'createTask.proSwitchBanner.title': 'Пропонуєте послуги або шукаєте замовлення як майстер?',
+  'createTask.proSwitchBanner.body': 'Ця форма — для клієнтів, які шукають майстра. Щоб безкоштовно просувати свої послуги й отримувати замовлення, створіть профіль фахівця.',
+  'createTask.proSwitchBanner.cta': 'Створити профіль майстра',
 
   'taskCard.apply': 'Подати заявку',
   'taskCard.seeDetails': 'Детальніше',

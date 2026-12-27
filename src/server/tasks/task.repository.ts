@@ -9,6 +9,7 @@ import { Result, ok, err } from '../shared/result'
 import type { Task, TaskDbInsert } from './task.types'
 import { generateSlug, makeSlugUnique } from '@/lib/utils/transliterate'
 import { getCategoryLabelForSlug } from '@/features/categories'
+import { getActiveTaskCutoffIso, isTaskArchivedByAge } from '@/lib/utils/task-permissions'
 
 /**
  * Result from full-text search RPC function
@@ -274,6 +275,7 @@ export class TaskRepository {
         .from('tasks')
         .select('*')
         .eq('status', 'open')
+        .gte('created_at', getActiveTaskCutoffIso())
         .order('created_at', { ascending: false })
         .limit(limit)
 
@@ -310,14 +312,13 @@ export class TaskRepository {
       // Use admin client for static generation (no cookies dependency)
       const supabase = createAdminClient()
 
-      // @todo TEMPORARY: Remove 'cancelled' from status filter once we have more real tasks
-      // Fetch all recent tasks including cancelled for diversity selection
+      // Fetch recent non-cancelled tasks; active (<21d) open tasks are prioritized first
       const { data: tasks, error } = await supabase
         .from('tasks')
         .select('*')
-        .in('status', ['open', 'in_progress', 'completed', 'cancelled'])
+        .in('status', ['open', 'in_progress', 'completed'])
         .order('created_at', { ascending: false })
-        .limit(50) // Fetch 50 to ensure category diversity
+        .limit(50)
 
       if (error) {
         console.error('[TaskRepository] findFeaturedTasks: Database error:', {
@@ -341,9 +342,13 @@ export class TaskRepository {
 
       console.log('[TaskRepository] findFeaturedTasks: Found', tasks.length, 'tasks')
 
-      // Score and select featured tasks
+      // Score and select featured tasks (strongly prioritize active <=21d open tasks)
       const scoredTasks = tasks.map((task: Task) => {
         let score = 0
+
+        if (task.status === 'open' && !isTaskArchivedByAge(task.created_at, task.status)) {
+          score += 10
+        }
 
         // Has images: +3 points
         if (task.images && task.images.length > 0) {
@@ -490,6 +495,14 @@ export class TaskRepository {
 
       if (options.filters.status && options.filters.status.length > 0) {
         query = query.in('status', options.filters.status)
+        // Public browse feed for open tasks: exclude stale tasks older than 21 days
+        if (
+          !options.filters.customerId &&
+          options.filters.status.length === 1 &&
+          options.filters.status[0] === 'open'
+        ) {
+          query = query.gte('created_at', getActiveTaskCutoffIso())
+        }
       }
 
       if (options.filters.category) {

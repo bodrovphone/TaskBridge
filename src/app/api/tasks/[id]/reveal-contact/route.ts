@@ -16,6 +16,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { authenticateRequest } from '@/lib/auth/api-auth'
 import { createAdminClient } from '@/lib/supabase/server'
+import { isTaskArchivedByAge } from '@/lib/utils/task-permissions'
 
 export async function POST(
   request: NextRequest,
@@ -32,7 +33,7 @@ export async function POST(
 
   const { data: task, error: taskError } = await supabase
     .from('tasks')
-    .select('id, customer_id, contact_sharing_consent_at, status')
+    .select('id, customer_id, contact_sharing_consent_at, status, created_at')
     .eq('id', taskId)
     .single()
 
@@ -44,6 +45,13 @@ export async function POST(
     return NextResponse.json(
       { error: 'Owner cannot reveal own contact' },
       { status: 403 }
+    )
+  }
+
+  if (task.status !== 'open' || isTaskArchivedByAge(task.created_at, task.status)) {
+    return NextResponse.json(
+      { error: 'This task is archived and no longer accepting responses', code: 'TASK_ARCHIVED' },
+      { status: 410 }
     )
   }
 

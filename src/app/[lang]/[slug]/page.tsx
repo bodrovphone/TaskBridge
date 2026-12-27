@@ -254,19 +254,38 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </section>
       )}
 
-      {/* CTA */}
-      <CTASection
-        title={t('blog.cta.title')}
-        subtitle={t('blog.cta.subtitle')}
-        primaryButton={{
-          text: t('blog.cta.browseTasks'),
-          href: `/${locale}/browse-tasks`,
-        }}
-        secondaryButton={{
-          text: t('blog.cta.postTask'),
-          href: `/${locale}/create-task`,
-        }}
-      />
+      {/* CTA - tailored to article audience (homeowners vs professionals) */}
+      {article.category === 'for-professionals' ? (
+        <CTASection
+          title={t('blog.cta.title')}
+          subtitle={t('blog.cta.subtitle')}
+          primaryButton={{
+            text: t('blog.cta.browseTasks'),
+            href: `/${locale}/browse-tasks`,
+          }}
+          secondaryButton={{
+            text: t('blog.cta.createProProfile'),
+            href: `/${locale}/register?intent=professional`,
+          }}
+        />
+      ) : (
+        <CTASection
+          title={t('blog.cta.customerTitle')}
+          subtitle={t('blog.cta.customerSubtitle')}
+          primaryButton={{
+            text: t('blog.cta.postTask'),
+            href:
+              article.relatedLinks.find((l) => l.href.includes('/create-task'))?.href ||
+              `/${locale}/create-task`,
+          }}
+          secondaryButton={{
+            text: t('blog.cta.browseProfessionals'),
+            href:
+              article.relatedLinks.find((l) => l.href.includes('/professionals'))?.href ||
+              `/${locale}/professionals`,
+          }}
+        />
+      )}
     </>
   )
 }

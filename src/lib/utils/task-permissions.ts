@@ -25,15 +25,43 @@ export function canEditTask(status: TaskStatus): boolean {
   return status === 'open'
 }
 
+export const TASK_ACTIVE_WINDOW_DAYS = 21
+export const TASK_ACTIVE_WINDOW_MS = TASK_ACTIVE_WINDOW_DAYS * 24 * 60 * 60 * 1000
+
 /**
- * Check if a professional can apply to a task
+ * ISO cutoff timestamp for active open tasks (now minus 21 days)
+ */
+export function getActiveTaskCutoffIso(now: number = Date.now()): string {
+  return new Date(now - TASK_ACTIVE_WINDOW_MS).toISOString()
+}
+
+/**
+ * Returns true if an open task is older than TASK_ACTIVE_WINDOW_DAYS (21 days)
+ */
+export function isTaskArchivedByAge(
+  createdAt?: string | Date | null,
+  status?: TaskStatus | string | null,
+  now: number = Date.now()
+): boolean {
+  if (status && status !== 'open') return false
+  if (!createdAt) return false
+  const createdMs = new Date(createdAt).getTime()
+  if (Number.isNaN(createdMs)) return false
+  return now - createdMs > TASK_ACTIVE_WINDOW_MS
+}
+
+/**
+ * Check if a professional can apply to (or reveal contact on) a task
  *
  * Rules:
- * - Only 'open' tasks accept applications
- * - In-progress, completed, or cancelled tasks cannot receive new applications
+ * - Only 'open' tasks created within the last 21 days accept responses
+ * - Older open tasks, in-progress, completed, or cancelled tasks are closed
  */
-export function canApplyToTask(status: TaskStatus): boolean {
-  return status === 'open'
+export function canApplyToTask(
+  status: TaskStatus,
+  createdAt?: string | Date | null
+): boolean {
+  return status === 'open' && !isTaskArchivedByAge(createdAt, status)
 }
 
 /**

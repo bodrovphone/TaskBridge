@@ -18,6 +18,7 @@ export const nameriMajstorArticle: BlogArticle = {
   targetKeyword: 'търся майстор',
   author: 'Trudify',
   publishedAt: '2026-01-15T10:00:00Z',
+  updatedAt: '2026-12-27T12:00:00Z',
   category: 'guides',
   tags: [
     'търся майстор',
@@ -31,7 +32,7 @@ export const nameriMajstorArticle: BlogArticle = {
   coverImage: '/assets/tired_man.jpg',
   relatedLinks: [
     { text: 'Публикувай задача безплатно', href: '/bg/create-task' },
-    { text: 'Вижте как работи', href: '/bg#how-it-works' },
+    { text: 'Разгледай проверени специалисти', href: '/bg/professionals' },
   ],
   faqs: [
     {

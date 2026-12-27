@@ -142,6 +142,9 @@ export const tasks = {
   // Create Task Form
   'createTask.checkingEligibility': 'Please wait while we check your eligibility.',
   'createTask.pageTitle': 'Post a New Task',
+  'createTask.proSwitchBanner.title': 'Offering your services or looking for jobs as a specialist?',
+  'createTask.proSwitchBanner.body': 'This form is for clients hiring a specialist. To promote your services for free and receive job alerts, set up your specialist profile.',
+  'createTask.proSwitchBanner.cta': 'Create specialist profile',
   'createTask.hero.subtitle': 'Describe what you need and let professionals come to you',
   'createTask.hero.freeToPost': 'Free to post',
   'createTask.hero.noPayment': 'No payment until work starts',

@@ -155,7 +155,7 @@ export function TaskForm({
   }, [user?.id, mode])
 
   const form = useForm({
-    defaultValues: (mode === 'edit' || isReopening) && initialData
+    defaultValues: initialData
       ? {
           ...defaultFormValues,
           ...initialData,
@@ -554,6 +554,7 @@ export function TaskForm({
                     form.setFieldValue('subcategory', subcat)
                   }}
                   initialTitle={initialData?.title}
+                  initialCategory={initialData?.category}
                   initialSubcategory={initialData?.subcategory}
                 />
               )}

@@ -18,6 +18,7 @@ interface TitleCategorySectionProps {
   form: any
   onCategoryConfirmed: (category: string, subcategory: string) => void
   initialTitle?: string
+  initialCategory?: string
   initialSubcategory?: string
 }
 
@@ -31,25 +32,27 @@ export function TitleCategorySection({
   form,
   onCategoryConfirmed,
   initialTitle = '',
+  initialCategory = '',
   initialSubcategory = '',
 }: TitleCategorySectionProps) {
   const t = useTranslations()
   const params = useParams()
   const currentLocale = (params?.lang as string) || 'bg'
+  const initialSelectedSlug = initialSubcategory || initialCategory
   const [title, setTitle] = useState(initialTitle)
   const deferredTitle = useDeferredValue(title) // Deferred value for expensive search
   const [flowState, setFlowState] = useState<FlowState>(
-    initialSubcategory ? 'confirmed' : 'entering_title'
+    initialSelectedSlug ? 'confirmed' : 'entering_title'
   )
   const [suggestedCategories, setSuggestedCategories] = useState<Array<{
     slug: string
     label: string
     mainCategoryId: string
   }>>([])
-  const [confirmedSubcategory, setConfirmedSubcategory] = useState(initialSubcategory)
+  const [confirmedSubcategory, setConfirmedSubcategory] = useState(initialSelectedSlug)
   const [isSearching, setIsSearching] = useState(false)
   const [manualSelectionTriggered, setManualSelectionTriggered] = useState(false)
-  const [hasSelectedCategory, setHasSelectedCategory] = useState(!!initialSubcategory)
+  const [hasSelectedCategory, setHasSelectedCategory] = useState(!!initialSelectedSlug)
 
   const titleForFeedbackRef = useRef<string>('')
   const [titleTouched, setTitleTouched] = useState(false)

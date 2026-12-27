@@ -143,6 +143,9 @@ export const tasks = {
   // Create Task Form
   'createTask.checkingEligibility': 'Моля, изчакайте, докато проверим допустимостта ви.',
   'createTask.pageTitle': 'Публикувайте нова задача',
+  'createTask.proSwitchBanner.title': 'Предлагате услуги или търсите поръчки като майстор?',
+  'createTask.proSwitchBanner.body': 'Тази форма е за клиенти, които търсят майстор. За да рекламирате услугите си безплатно и да получавате нови поръчки, попълнете профил на специалист.',
+  'createTask.proSwitchBanner.cta': 'Създай профил на специалист',
   'createTask.hero.subtitle': 'Опишете какво ви трябва и нека професионалистите дойдат при вас',
   'createTask.hero.freeToPost': 'Безплатна публикация',
   'createTask.hero.noPayment': 'Без плащане до започване на работа',

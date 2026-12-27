@@ -4,6 +4,9 @@ import { cache } from 'react';
 import { professionalService } from '@/server/professionals/professional.service';
 import { ProfessionalDetailPageContent } from './components/professional-detail-page-content';
 import type { ProfessionalDetail } from '@/server/professionals/professional.types';
+import { generateCanonicalUrl } from '@/lib/utils/seo';
+import { validateLocale } from '@/lib/utils/locale-detection';
+import type { SupportedLocale } from '@/lib/constants/locales';
 
 /**
  * ISR Revalidation: Cache for 60 seconds
@@ -74,17 +77,31 @@ function transformForClient(professional: ProfessionalDetail) {
 
 export async function generateMetadata({ params }: ProfessionalPageProps): Promise<Metadata> {
   const resolvedParams = await params;
+  const locale = validateLocale(resolvedParams.lang) as SupportedLocale;
   const professional = await getProfessional(resolvedParams.id, resolvedParams.lang);
 
   if (!professional) {
     return {
       title: 'Professional Not Found',
+      robots: { index: false, follow: false },
     };
   }
 
+  const canonicalIdentifier = (professional as ProfessionalDetail & { slug?: string }).slug || professional.id;
+  const hasSubstantiveContent =
+    Boolean(professional.bio && professional.bio.trim().length >= 20) ||
+    Boolean(Array.isArray(professional.services) && professional.services.length > 0) ||
+    Boolean((professional.total_reviews || 0) > 0 || (professional.tasks_completed || 0) > 0);
+
   return {
     title: `${professional.full_name || 'Professional'} - ${professional.professional_title || 'Service Provider'}`,
-    description: professional.bio || `View ${professional.full_name}'s professional services and reviews`,
+    description: professional.bio
+      ? professional.bio.slice(0, 155).trim()
+      : `${professional.full_name || 'Specialist'} — ${professional.professional_title || 'Services'} | Trudify`,
+    alternates: {
+      canonical: generateCanonicalUrl(locale, `/professionals/${canonicalIdentifier}`),
+    },
+    robots: hasSubstantiveContent ? undefined : { index: false, follow: true },
   };
 }
 

@@ -8,6 +8,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/server';
 import { createNotification } from '@/lib/services/notification-service';
 import { authenticateRequest } from '@/lib/auth/api-auth';
+import { isTaskArchivedByAge } from '@/lib/utils/task-permissions';
 
 /**
  * POST - Submit new application to a task
@@ -56,7 +57,7 @@ export async function POST(request: NextRequest) {
     // Get task details
     const { data: task, error: taskError } = await supabase
       .from('tasks')
-      .select('id, customer_id, status, title')
+      .select('id, customer_id, status, title, created_at')
       .eq('id', taskId)
       .single();
 
@@ -75,11 +76,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate task is open for applications
-    if (task.status !== 'open') {
+    // Validate task is open and within 21-day active window
+    if (task.status !== 'open' || isTaskArchivedByAge(task.created_at, task.status)) {
       return NextResponse.json(
-        { error: 'Task is not accepting applications' },
-        { status: 400 }
+        { error: 'This task is archived and no longer accepting applications', code: 'TASK_ARCHIVED' },
+        { status: 410 }
       );
     }
 

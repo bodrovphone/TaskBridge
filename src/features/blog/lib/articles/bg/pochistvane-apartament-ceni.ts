@@ -9,15 +9,16 @@ import { BlogArticle } from '../../types'
 export const pochistvaneApartamentArticle: BlogArticle = {
   slug: 'pochistvane-apartament-ceni',
   locale: 'bg',
-  title: 'Цени за почистване на апартамент в България 2026 - пълен ценоразпис',
-  metaTitle: 'Почистване на апартамент цена 2026 | Ценоразпис по градове | Trudify',
+  title: 'Цени за почистване на апартамент в България 2027 - пълен ценоразпис',
+  metaTitle: 'Почистване на апартамент цена 2027 | Ценоразпис по градове | Trudify',
   metaDescription:
-    'Колко струва почистването на апартамент в България? Реални цени за 2026 по тип (основно, генерално, след ремонт), по квадратура и по градове. Сравнете оферти безплатно.',
+    'Колко струва почистването на апартамент в България? Реални цени за 2027 в евро по тип (основно, генерално, след ремонт), по квадратура и по градове. Сравнете оферти безплатно.',
   excerpt:
-    'Колко реално струва почистването на апартамент в България? Пълен ценоразпис за 2026 - от основно почистване до генерално, по градове и квадратура.',
+    'Колко реално струва почистването на апартамент в България? Пълен ценоразпис за 2027 - от основно почистване до генерално, по градове и квадратура.',
   targetKeyword: 'почистване на апартамент цена',
   author: 'Trudify',
   publishedAt: '2026-02-10T10:00:00Z',
+  updatedAt: '2026-12-27T12:00:00Z',
   category: 'pricing',
   tags: [
     'почистване на апартамент',
@@ -31,8 +32,8 @@ export const pochistvaneApartamentArticle: BlogArticle = {
   readingTime: 8,
   coverImage: '/images/cleaning.webp',
   relatedLinks: [
-    { text: 'Намери чистачка в твоя град', href: '/bg/browse-tasks?category=cleaning-services' },
-    { text: 'Публикувай задача за почистване', href: '/bg/create-task' },
+    { text: 'Публикувай задача за почистване', href: '/bg/create-task?category=cleaning-services&subcategory=apartment-cleaning' },
+    { text: 'Виж проверени специалисти по почистване', href: '/bg/professionals?category=cleaning-services' },
   ],
   faqs: [
     {
@@ -67,7 +68,7 @@ export const pochistvaneApartamentArticle: BlogArticle = {
     <strong>"Колко ще ми струва почистването?"</strong> - най-честият въпрос, на който никой не дава ясен отговор. Цените варират от 20 до 200 €, зависят от десетки фактори и всеки предлага различно. Този ценоразпис ще ви помогне да знаете какво е нормално, какво е скъпо и какво е подозрително евтино.
   </p>
 
-  <h2>💰 Цени по тип почистване (2026)</h2>
+  <h2>💰 Цени по тип почистване (2027)</h2>
 
   <p>
     Не всяко почистване е еднакво. Ето основните типове и какво включва всеки:
@@ -288,7 +289,7 @@ export const pochistvaneApartamentArticle: BlogArticle = {
       </tbody>
     </table>
   </div>
-  <p class="text-xs text-gray-500">* Цените са ориентировъчни за двустаен апартамент (50-65 м²) през 2026 г.</p>
+  <p class="text-xs text-gray-500">* Цените са ориентировъчни за двустаен апартамент (50-65 м²) през 2027 г.</p>
 
   <div class="my-6 p-4 bg-blue-50 border-l-4 border-blue-400 rounded-r-xl">
     <p class="font-semibold text-blue-800 mb-2">🌊 Сезонен фактор</p>
@@ -541,22 +542,23 @@ export const pochistvaneApartamentArticle: BlogArticle = {
     <p class="text-lg mb-6 opacity-90">
       Публикувайте задачата си безплатно. Получете оферти от проверени специалисти.
     </p>
-    <a href="/bg/browse-tasks?category=cleaning-services" class="inline-block bg-white text-blue-600 font-bold px-8 py-4 rounded-xl hover:bg-gray-100 transition-colors text-lg">
-      Намери чистачка сега →
+    <a href="/bg/create-task?category=cleaning-services&subcategory=apartment-cleaning" class="inline-block bg-white text-blue-600 font-bold px-8 py-4 rounded-xl hover:bg-gray-100 transition-colors text-lg">
+      Публикувай задача за почистване →
     </a>
   </div>
 
-  <h3>Полезни връзки</h3>
+  <h3>Цени по градове и свързани ръководства</h3>
 
   <ul>
-    <li><a href="/bg/hamali-burgas-ceni">Хамали Бургас - цени за преместване 2026</a></li>
-    <li><a href="/bg/nameri-majstor-lesno">Как да намерите майстор лесно</a></li>
-    <li><a href="/bg/create-task">Публикувайте задача за почистване</a></li>
+    <li><a href="/bg/pochistvane-sofia-ceni">Почистване на апартамент в София — цени 2027</a></li>
+    <li><a href="/bg/pochistvane-varna-ceni">Почистване на апартамент във Варна — цени 2027</a></li>
+    <li><a href="/bg/pochistvane-burgas-ceni">Почистване на апартамент в Бургас — цени 2027</a></li>
+    <li><a href="/bg/create-task?category=cleaning-services&subcategory=apartment-cleaning">Публикувайте задача за почистване безплатно</a></li>
   </ul>
 
   <div class="my-6 p-4 bg-gray-50 rounded-xl text-sm text-gray-600">
     <p>
-      <strong>Източници:</strong> Цените са базирани на данни от <a href="https://www.alo.bg" target="_blank" rel="noopener">Alo.bg</a>, <a href="https://www.olx.bg" target="_blank" rel="noopener">OLX.bg</a>, <a href="https://www.maistorplus.com" target="_blank" rel="noopener">MaistorPlus.com</a>, и реални оферти от специалисти в различни градове на България. Информацията е актуална за 2026 г. и може да варира.
+      <strong>Източници:</strong> Цените са базирани на данни от <a href="https://www.alo.bg" target="_blank" rel="noopener">Alo.bg</a>, <a href="https://www.olx.bg" target="_blank" rel="noopener">OLX.bg</a>, <a href="https://www.maistorplus.com" target="_blank" rel="noopener">MaistorPlus.com</a>, и реални оферти от специалисти в различни градове на България. Информацията е актуализирана за 2027 г. и може да варира.
     </p>
   </div>
 </article>

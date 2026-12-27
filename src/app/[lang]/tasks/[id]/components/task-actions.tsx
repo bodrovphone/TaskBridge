@@ -1,8 +1,9 @@
 'use client'
 
 import { useState, useEffect, useMemo } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams, usePathname, useParams } from "next/navigation";
-import { Share2, Edit3, Check, LogOut, CheckCircle, Globe, Phone } from "lucide-react";
+import { Share2, Edit3, Check, LogOut, CheckCircle, Globe, Phone, PlusCircle, Users, Briefcase, RotateCcw, Archive } from "lucide-react";
 import { Button as NextUIButton, Card as NextUICard, CardBody, Tooltip } from "@heroui/react";
 import { useTranslations } from 'next-intl';
 import { toast } from "@/hooks/use-toast";
@@ -15,7 +16,7 @@ import { MarkCompletedDialog } from "@/components/tasks/mark-completed-dialog";
 // import AskQuestionDialog from "@/components/tasks/ask-question-dialog";
 import AuthSlideOver from "@/components/ui/auth-slide-over";
 import TaskApplicationBadge from "@/components/tasks/task-application-badge";
-import { canEditTask, canApplyToTask, getDisabledReason, type TaskStatus } from "@/lib/utils/task-permissions";
+import { canEditTask, canApplyToTask, getDisabledReason, isTaskArchivedByAge, type TaskStatus } from "@/lib/utils/task-permissions";
 // @todo FEATURE: Questions feature - commented out for future implementation
 // import { canAskQuestions } from "@/lib/utils/task-permissions";
 import type { ApplicationStatus } from "@/components/tasks/types";
@@ -333,8 +334,19 @@ export default function TaskActions({ task, isOwner = false }: TaskActionsProps)
 
  // Get task status permissions
  const taskStatus = (task.status || 'open') as TaskStatus;
- const canEdit = canEditTask(taskStatus);
- const canApply = canApplyToTask(taskStatus);
+ const isArchivedByAge = isTaskArchivedByAge(task.created_at, taskStatus);
+ const canEdit = canEditTask(taskStatus) && !isArchivedByAge;
+ const canApply = canApplyToTask(taskStatus, task.created_at);
+ const postSimilarQuery = new URLSearchParams();
+ if (task.category) postSimilarQuery.set('category', task.category);
+ if (task.subcategory) postSimilarQuery.set('subcategory', task.subcategory);
+ if (task.city) postSimilarQuery.set('city', task.city);
+ const postSimilarHref = `/${lang}/create-task${postSimilarQuery.toString() ? `?${postSimilarQuery.toString()}` : ''}`;
+ const browseProsQuery = new URLSearchParams();
+ if (task.category) browseProsQuery.set('category', task.category);
+ if (task.city) browseProsQuery.set('city', task.city);
+ const browseProsHref = `/${lang}/professionals${browseProsQuery.toString() ? `?${browseProsQuery.toString()}` : ''}`;
+ const createProProfileHref = isAuthenticated ? `/${lang}/profile/professional` : `/${lang}/register?intent=professional`;
  // @todo FEATURE: Questions feature - commented out for future implementation
  // const canAsk = canAskQuestions(taskStatus);
 
@@ -433,6 +445,21 @@ export default function TaskActions({ task, isOwner = false }: TaskActionsProps)
        </NextUIButton>
       )}
 
+      {/* Reopen button when task is archived (>21d), cancelled, or completed */}
+      {(isArchivedByAge || taskStatus === 'cancelled' || taskStatus === 'completed') && (
+       <NextUIButton
+        as={Link}
+        href={`/${lang}/create-task?reopen=true&originalTaskId=${task.id}`}
+        color="primary"
+        variant="solid"
+        size="lg"
+        className="w-full text-sm sm:text-base"
+        startContent={<RotateCcw size={18} />}
+       >
+        {t('taskDetail.archivedCard.reopenOwnTask')}
+       </NextUIButton>
+      )}
+
       <Tooltip
        content={!canEdit ? getDisabledReason('edit', taskStatus) : ''}
        isDisabled={canEdit}
@@ -479,7 +506,85 @@ export default function TaskActions({ task, isOwner = false }: TaskActionsProps)
   );
  }
 
- // Non-owner view: Apply and Ask Question buttons
+ // Non-owner view: Dual Conversion Card when closed/archived (>21d, cancelled, completed, in_progress)
+ if (!canApply) {
+  return (
+   <NextUICard className="bg-white/95 shadow-lg w-full max-w-full border border-blue-100">
+    <CardBody className="p-4 sm:p-6 space-y-4">
+     <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold w-fit">
+      <Archive size={14} />
+      <span>{t('taskDetail.archivedCard.badge')}</span>
+     </div>
+
+     {/* Homeowner conversion box */}
+     <div className="rounded-xl bg-blue-50/80 border border-blue-100 p-3.5 sm:p-4 space-y-2.5">
+      <h3 className="text-sm sm:text-base font-bold text-gray-900">
+       {t('taskDetail.archivedCard.customerTitle')}
+      </h3>
+      <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+       {t('taskDetail.archivedCard.customerBody')}
+      </p>
+      <NextUIButton
+       as={Link}
+       href={postSimilarHref}
+       color="primary"
+       variant="solid"
+       size="md"
+       className="w-full font-semibold text-sm"
+       startContent={<PlusCircle size={17} />}
+      >
+       {t('taskDetail.archivedCard.postSimilar')}
+      </NextUIButton>
+      <NextUIButton
+       as={Link}
+       href={browseProsHref}
+       color="primary"
+       variant="bordered"
+       size="sm"
+       className="w-full text-xs sm:text-sm"
+       startContent={<Users size={15} />}
+      >
+       {t('taskDetail.archivedCard.browsePros')}
+      </NextUIButton>
+     </div>
+
+     {/* Specialist conversion box */}
+     <div className="rounded-xl bg-gray-50 border border-gray-200 p-3.5 sm:p-4 space-y-2.5">
+      <h3 className="text-sm font-bold text-gray-900">
+       {t('taskDetail.archivedCard.proTitle')}
+      </h3>
+      <p className="text-xs text-gray-600 leading-relaxed">
+       {t('taskDetail.archivedCard.proBody')}
+      </p>
+      <NextUIButton
+       as={Link}
+       href={createProProfileHref}
+       color="secondary"
+       variant="flat"
+       size="sm"
+       className="w-full font-medium text-xs sm:text-sm"
+       startContent={<Briefcase size={15} />}
+      >
+       {t('taskDetail.archivedCard.createProProfile')}
+      </NextUIButton>
+     </div>
+
+     <NextUIButton
+      color="warning"
+      variant="flat"
+      size="md"
+      className="w-full text-sm"
+      startContent={isShareCopied ? <Check size={16} /> : <Share2 size={16} />}
+      onPress={handleShareClick}
+     >
+      {t('taskDetail.share')}
+     </NextUIButton>
+    </CardBody>
+   </NextUICard>
+  );
+ }
+
+ // Active open task (<=21d) non-owner view: Show Contact + Apply buttons
  return (
   <>
    <NextUICard className="bg-white/95 shadow-lg w-full max-w-full">

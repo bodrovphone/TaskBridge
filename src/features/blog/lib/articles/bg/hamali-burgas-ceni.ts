@@ -9,15 +9,16 @@ import { BlogArticle } from '../../types'
 export const hamaliBurgasArticle: BlogArticle = {
   slug: 'hamali-burgas-ceni',
   locale: 'bg',
-  title: 'Хамали Бургас - реални цени и какво да знаете преди преместване (2026)',
-  metaTitle: 'Хамали Бургас | Цени за преместване 2026 | Trudify',
+  title: 'Хамали Бургас - реални цени и какво да знаете преди преместване (2027)',
+  metaTitle: 'Хамали Бургас | Цени за преместване 2027 | Trudify',
   metaDescription:
-    'Търсите хамали в Бургас? Реални цени по квартали (Меден Рудник, Славейков, Лазур), какво да питате и как да избегнете измами. Актуално за 2026.',
+    'Търсите хамали в Бургас? Реални цени в евро по квартали (Меден Рудник, Славейков, Лазур), какво да питате и как да избегнете измами. Актуално за 2027.',
   excerpt:
     'Колко реално струва преместването в Бургас? Защо цената зависи от квартала? И как да не платите двойно? Всичко, което трябва да знаете.',
   targetKeyword: 'хамали Бургас',
   author: 'Trudify',
   publishedAt: '2026-01-20T10:00:00Z',
+  updatedAt: '2026-12-27T12:00:00Z',
   category: 'guides',
   tags: [
     'хамали Бургас',
@@ -28,10 +29,10 @@ export const hamaliBurgasArticle: BlogArticle = {
     'Славейков',
   ],
   readingTime: 7,
-  coverImage: '/images/mover.png',
+  coverImage: '/images/hero_image_1.webp',
   relatedLinks: [
-    { text: 'Намери хамали в Бургас', href: '/bg/browse-tasks?category=logistics&city=burgas' },
-    { text: 'Публикувай задача', href: '/bg/create-task' },
+    { text: 'Публикувай задача за преместване в Бургас', href: '/bg/create-task?category=logistics&city=burgas' },
+    { text: 'Виж специалисти в Бургас', href: '/bg/professionals?city=burgas' },
   ],
   faqs: [
     {
@@ -135,7 +136,7 @@ export const hamaliBurgasArticle: BlogArticle = {
     </p>
   </div>
 
-  <h2>💰 Реални цени за хамали в Бургас (2026)</h2>
+  <h2>💰 Реални цени за хамали в Бургас (2027)</h2>
 
   <p>
     Събрахме данни от десетки обяви и оферти. Ето какво реално плащат хората:
@@ -383,16 +384,17 @@ export const hamaliBurgasArticle: BlogArticle = {
     <p class="text-lg mb-6 opacity-90">
       Публикувайте задачата си безплатно. Нека хамалите дойдат при вас.
     </p>
-    <a href="/bg/browse-tasks?category=logistics&city=burgas" class="inline-block bg-white text-blue-600 font-bold px-8 py-4 rounded-xl hover:bg-gray-100 transition-colors text-lg">
-      Намери хамали в Бургас →
+    <a href="/bg/create-task?category=logistics&city=burgas" class="inline-block bg-white text-blue-600 font-bold px-8 py-4 rounded-xl hover:bg-gray-100 transition-colors text-lg">
+      Публикувай задача за хамали в Бургас →
     </a>
   </div>
 
   <h3>Полезни връзки</h3>
 
   <ul>
-    <li><a href="/bg/tarsya-rabota-v-bulgaria">Търсите работа като хамал? Вижте как да започнете</a></li>
-    <li><a href="/bg/create-task">Публикувайте задача за преместване</a></li>
+    <li><a href="/bg/pochistvane-burgas-ceni">Почистване на апартамент в Бургас - цени 2027</a></li>
+    <li><a href="/bg/premestvane-ceni-bulgaria">Преместване в България - пълен ценоразпис 2027</a></li>
+    <li><a href="/bg/create-task?category=logistics&city=burgas">Публикувайте задача за преместване в Бургас</a></li>
   </ul>
 
   <div class="my-6 p-4 bg-gray-50 rounded-xl text-sm text-gray-600">

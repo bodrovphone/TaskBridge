@@ -22,7 +22,7 @@ import TaskCard from "@/components/ui/task-card";
 import { getCategoryName } from '@/lib/utils/category';
 import { getCityLabelBySlug } from '@/features/cities';
 import { getLocalizedTaskContent, getLanguageName, shouldShowTranslationIndicator } from '@/lib/utils/task-localization';
-import { type TaskStatus } from '@/lib/utils/task-permissions';
+import { isTaskArchivedByAge, type TaskStatus } from '@/lib/utils/task-permissions';
 import type { Task } from '@/server/tasks/task.types';
 
 /** Translation function type from next-intl */
@@ -165,7 +165,7 @@ function getPublishedTime(createdAt: string | Date, t: TranslateFunction): strin
  return t('taskDetail.published.someTimeAgo');
 }
 
-function getTaskStatus(taskId: string, taskStatus?: string) {
+function getTaskStatus(taskId: string, taskStatus?: string, createdAt?: string) {
  // Check if user has applied (wrap in try-catch for SSR safety)
  let userApplication = null;
  try {
@@ -197,7 +197,7 @@ function getTaskStatus(taskId: string, taskStatus?: string) {
    iconColor: 'text-green-600'
   };
  }
- if (taskStatus === 'archived') {
+ if (taskStatus === 'archived' || isTaskArchivedByAge(createdAt, taskStatus)) {
   return {
    key: 'archived',
    icon: Archive,
@@ -344,6 +344,25 @@ export default function TaskDetailContent({ task, similarTasks, lang }: TaskDeta
      </div>
     )}
 
+    {/* Archived / Closed Task Banner (>21d old, cancelled, or completed) */}
+    {(task.status === 'cancelled' || task.status === 'completed' || isTaskArchivedByAge(task.created_at, task.status)) && !isOwner && (
+     <div className="mb-6 bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg shadow-md">
+      <div className="flex items-start">
+       <div className="flex-shrink-0">
+        <Archive className="h-5 w-5 text-amber-700" />
+       </div>
+       <div className="ml-3">
+        <h3 className="text-sm font-semibold text-amber-900">
+         {t('taskDetail.archivedBanner.title')}
+        </h3>
+        <p className="mt-1 text-sm text-amber-800">
+         {t('taskDetail.archivedBanner.message')}
+        </p>
+       </div>
+      </div>
+     </div>
+    )}
+
     <div className="grid lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
      {/* Main Content */}
      <div className="lg:col-span-2 space-y-4 sm:space-y-6">
@@ -452,7 +471,7 @@ export default function TaskDetailContent({ task, similarTasks, lang }: TaskDeta
 
          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {(() => {
-           const status = getTaskStatus(task.id, task.status);
+           const status = getTaskStatus(task.id, task.status, task.created_at);
            const StatusIcon = status.icon;
            const statusContent = (
             <>

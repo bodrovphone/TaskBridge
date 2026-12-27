@@ -9,15 +9,16 @@ import { BlogArticle } from '../../types'
 export const premestvaneCeniArticle: BlogArticle = {
   slug: 'premestvane-ceni-bulgaria',
   locale: 'bg',
-  title: 'Колко струва преместване в България - пълен гайд за цени 2026',
-  metaTitle: 'Преместване цена 2026 | Хамали цени по градове | Trudify',
+  title: 'Колко струва преместване в България - пълен гайд за цени 2027',
+  metaTitle: 'Преместване цена 2027 | Хамали цени по градове | Trudify',
   metaDescription:
-    'Колко струва преместването в България през 2026? Реални цени за хамали по градове, тип апартамент и разстояние. Сравнете оферти безплатно в Trudify.',
+    'Колко струва преместването в България през 2027? Реални цени в евро за хамали по градове, тип апартамент и разстояние. Сравнете оферти безплатно в Trudify.',
   excerpt:
-    'Пълен ценоразпис за преместване в България - от едностаен до офис, от вътрешноградско до междуградско. Реални цени за 2026, съвети и калкулатор.',
+    'Пълен ценоразпис за преместване в България - от едностаен до офис, от вътрешноградско до междуградско. Реални цени за 2027, съвети и ориентир.',
   targetKeyword: 'преместване цена',
   author: 'Trudify',
   publishedAt: '2026-02-11T10:00:00Z',
+  updatedAt: '2026-12-27T12:00:00Z',
   category: 'pricing',
   tags: [
     'преместване цена',
@@ -28,10 +29,10 @@ export const premestvaneCeniArticle: BlogArticle = {
     'междуградско преместване',
   ],
   readingTime: 9,
-  coverImage: '/images/mover.png',
+  coverImage: '/images/hero_image_1.webp',
   relatedLinks: [
-    { text: 'Намери хамали в твоя град', href: '/bg/browse-tasks?category=logistics' },
-    { text: 'Публикувай задача за преместване', href: '/bg/create-task' },
+    { text: 'Публикувай задача за преместване', href: '/bg/create-task?category=logistics' },
+    { text: 'Разгледай специалисти за преместване', href: '/bg/professionals?category=logistics' },
   ],
   faqs: [
     {
@@ -66,7 +67,7 @@ export const premestvaneCeniArticle: BlogArticle = {
     <strong>Преместването е стресиращо</strong> - но не трябва да е и скъпо. Проблемът е, че повечето хора нямат представа какво е "нормална цена" и разчитат на първата оферта, която получат. Този гайд ще ви даде пълна картина: реални цени по градове, типове апартаменти и разстояния, за да знаете точно какво да очаквате.
   </p>
 
-  <h2>💰 Цени за вътрешноградско преместване (2026)</h2>
+  <h2>💰 Цени за вътрешноградско преместване (2027)</h2>
 
   <p>
     Преместване в рамките на един и същи град - най-честият случай. Цената зависи от <strong>3 основни фактора</strong>: обем на вещите, етаж/асансьор, и разстояние между адресите.
@@ -474,18 +475,18 @@ export const premestvaneCeniArticle: BlogArticle = {
     <p class="text-lg mb-6 opacity-90">
       Публикувайте задачата си безплатно. Получете конкурентни оферти с цени и отзиви.
     </p>
-    <a href="/bg/browse-tasks?category=logistics" class="inline-block bg-white text-blue-600 font-bold px-8 py-4 rounded-xl hover:bg-gray-100 transition-colors text-lg">
-      Намери хамали сега →
+    <a href="/bg/create-task?category=logistics" class="inline-block bg-white text-blue-600 font-bold px-8 py-4 rounded-xl hover:bg-gray-100 transition-colors text-lg">
+      Публикувай задача за преместване →
     </a>
   </div>
 
   <h3>Полезни връзки</h3>
 
   <ul>
-    <li><a href="/bg/hamali-burgas-ceni">Хамали Бургас - реални цени по квартали (2026)</a></li>
-    <li><a href="/bg/pochistvane-apartament-ceni">Цени за почистване на апартамент 2026</a></li>
-    <li><a href="/bg/nameri-majstor-lesno">Уморихте се да търсите майстор?</a></li>
-    <li><a href="/bg/create-task">Публикувайте задача за преместване</a></li>
+    <li><a href="/bg/hamali-burgas-ceni">Хамали Бургас - реални цени по квартали (2027)</a></li>
+    <li><a href="/bg/sglobyavane-na-mebeli-ceni">Сглобяване на мебели - цени за 2027</a></li>
+    <li><a href="/bg/pochistvane-apartament-ceni">Цени за почистване на апартамент 2027</a></li>
+    <li><a href="/bg/create-task?category=logistics">Публикувайте задача за преместване</a></li>
   </ul>
 
   <div class="my-6 p-4 bg-gray-50 rounded-xl text-sm text-gray-600">

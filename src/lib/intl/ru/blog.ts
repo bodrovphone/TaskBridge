@@ -25,5 +25,9 @@ export const blog = {
   'blog.cta.title': 'Готовы начать?',
   'blog.cta.subtitle': 'Просмотрите доступные задачи или опубликуйте свою',
   'blog.cta.browseTasks': 'Смотреть задачи',
-  'blog.cta.postTask': 'Создать задачу',
+  'blog.cta.postTask': 'Создать задачу бесплатно',
+  'blog.cta.customerTitle': 'Ищете проверенного мастера без лишних звонков?',
+  'blog.cta.customerSubtitle': 'Опубликуйте задачу бесплатно за 60 секунд и сравните предложения от проверенных специалистов.',
+  'blog.cta.browseProfessionals': 'Каталог мастеров',
+  'blog.cta.createProProfile': 'Создать профиль мастера',
 }

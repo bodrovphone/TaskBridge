@@ -345,6 +345,9 @@ export const tasks = {
   'createTask.reopenSuccess': 'Задача успешно открыта заново!',
   'createTask.reopenSuccessMessage':
     'Ваша задача переопубликована и теперь открыта для новых заявок.',
+  'createTask.proSwitchBanner.title': 'Предлагаете услуги или ищете заказы как мастер?',
+  'createTask.proSwitchBanner.body': 'Эта форма — для клиентов, которые ищут мастера. Чтобы бесплатно продвигать свои услуги и получать заказы, создайте профиль специалиста.',
+  'createTask.proSwitchBanner.cta': 'Создать профиль мастера',
 
   'taskCard.apply': 'Откликнуться',
   'taskCard.seeDetails': 'Подробнее',
